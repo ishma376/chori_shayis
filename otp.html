@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Verification ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#0b0b14,#14142b,#1c1c3c);
+  color:#ffe4ec;
+}
+
+.box{
+  background:rgba(255,255,255,0.07);
+  padding:40px;
+  border-radius:30px;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 40px rgba(255,182,193,0.2);
+}
+
+input{
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  width:220px;
+  margin:10px 0;
+  text-align:center;
+}
+
+button{
+  padding:12px 28px;
+  background:linear-gradient(90deg,#ff69b4,#ff1493);
+  border:none;
+  border-radius:25px;
+  color:white;
+  cursor:pointer;
+}
+.back-arrow{
+  position:fixed;
+  top:20px;
+  left:20px;
+  width:42px;
+  height:42px;
+  background:rgba(255,105,180,0.15);
+  border:1px solid rgba(255,105,180,0.6);
+  border-radius:50%;
+  color:#ff69b4;
+  font-size:22px;
+  text-align:center;
+  line-height:42px;
+  text-decoration:none;
+  z-index:9999;
+  backdrop-filter:blur(6px);
+  transition:0.3s ease;
+  box-shadow:0 0 15px rgba(255,105,180,0.4);
+}
+
+.back-arrow:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 25px rgba(255,105,180,0.8);
+  background:rgba(255,105,180,0.25);
+}
+
+</style>
+</head>
+
+<body>
+<a href="home.html" class="back-arrow">❮❤</a>
+
+<div class="box">
+  <h2>📧 Verify Yourself</h2>
+  <p>Enter your email address</p>
+  <input type="email" id="email" placeholder="Email Address">
+  <br>
+  <button onclick="saveEmail()">Send OTP</button>
+</div>
+
+<script>
+function saveEmail(){
+  const emailValue = document.getElementById("email").value.trim();
+  if(!emailValue){
+    alert("Please enter a valid email");
+    return;
+  }
+  // Save the email to localStorage
+  localStorage.setItem("userEmail", emailValue);
+  // Go to OTP page
+  window.location.href = "otp2.html";
+}
+</script>
+
+</body>
+</html>

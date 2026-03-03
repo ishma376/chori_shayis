@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Moments</title>
+
+<style>
+
+body{
+  margin:0;
+  background:url("https://i.pinimg.com/originals/55/63/ca/5563cab45abbce3fc579585f25bf9c70.gif")center/cover no-repeat;
+  font-family:Arial, sans-serif;
+  overflow-x:hidden;  /* allow vertical scroll */
+  overflow-y:auto;
+  cursor:pointer;
+  position:relative;
+}
+
+/* Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ff4d6d;
+  font-size:20px;
+  animation:floatUp linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:0.8;
+  }
+  100%{
+    transform:translateY(-110vh) scale(1.5);
+    opacity:0;
+  }
+}
+
+/* Title */
+h1{
+  text-align:center;
+  color:white;
+  padding:30px 0;
+  font-family:cursive;
+  z-index:2;
+  position:relative;
+}
+
+/* Gallery */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+  padding:20px;
+  z-index:2;
+  position:relative;
+}
+
+/* Polaroid */
+.polaroid{
+  background:white;
+  padding:15px 15px 50px 15px;
+  width:200px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.5);
+  transform:rotate(calc(-5deg + 10deg * var(--r)));
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.polaroid img{
+  width:100%;
+  display:block;
+}
+
+.polaroid:hover{
+  transform:scale(1.05);
+}
+
+/* Fullscreen */
+.fullscreen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  display:none;
+}
+
+.fullscreen img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:10px;
+}
+
+.fullscreen span{
+  position:absolute;
+  top:20px;
+  right:30px;
+  color:white;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .polaroid{
+    width:150px;
+  }
+}
+.back-btn{
+  position:absolute;
+  top:20px;
+  left:20px;
+  padding:8px 16px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border-radius:30px;
+  text-decoration:none;
+  color:white;
+  font-size:14px;
+  font-weight:500;
+  z-index:10;
+  transition:0.3s;
+}
+
+.back-btn:hover{
+  background:rgba(255,77,109,0.8);
+  transform:scale(1.05);
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+<a href="home .html" class="back-btn">← 💖 </a>
+<h1>Our Beautiful Moments 💙</h1>
+
+<div class="gallery">
+
+  <div class="polaroid" style="--r:0.2" onclick="openImage('photos/1.jpeg')">
+    <img src="photos/1.jpeg">
+  </div>
+
+  <div class="polaroid" style="--r:0.7" onclick="openImage('photos/2.jpeg')">
+    <img src="photos/2.jpeg">
+  </div>
+
+  <div class="polaroid" style="--r:0.4" onclick="openImage('photos/4.jpeg')">
+    <img src="photos/4.jpeg">
+  </div>
+
+  <div class="polaroid" style="--r:0.9" onclick="openImage('photos/5.jpeg')">
+    <img src="photos/5.jpeg">
+  </div>
+
+   <div class="polaroid" style="--r:0.9" onclick="openImage('photos/6.jpeg')">
+    <img src="photos/6.jpeg">
+  </div>
+   <div class="polaroid" style="--r:0.9" onclick="openImage('photos/7.jpeg')">
+    <img src="photos/7.jpeg">
+  </div>
+   <div class="polaroid" style="--r:0.9" onclick="openImage('photos/8.jpeg')">
+    <img src="photos/8.jpeg">
+  </div>
+   <div class="polaroid" style="--r:0.9" onclick="openImage('photos/9.jpeg')">
+    <img src="photos/9.jpeg">
+  </div>
+   <div class="polaroid" style="--r:0.9" onclick="openImage('photos/10.jpeg')">
+    <img src="photos/10.jpeg">
+  </div>
+</div>
+
+<!-- Fullscreen Viewer -->
+<div class="fullscreen" id="viewer">
+  <span onclick="closeImage()">✖</span>
+  <img id="fullImg">
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music/jhol.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Music */
+let musicStarted = false;
+
+function playMusic(){
+  if(!musicStarted){
+    document.getElementById("bgMusic").play();
+    musicStarted = true;
+  }
+}
+
+/* Image Viewer */
+function openImage(src){
+  document.getElementById("fullImg").src = src;
+  document.getElementById("viewer").style.display="flex";
+}
+
+function closeImage(){
+  document.getElementById("viewer").style.display="none";
+}
+
+/* Floating Hearts Generator */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>

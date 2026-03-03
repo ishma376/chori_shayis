@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#2c2a28;
+  overflow:hidden;
+  font-family:Georgia, serif;
+  color:white;
+  text-align:center;
+}
+
+/* background photo */
+.bg{
+  position:fixed;
+  inset:0;
+ background:url("photos/3.jpeg") center 30%/cover no-repeat;
+  opacity:0;
+  transition:opacity 2s ease;
+  z-index:-2;
+}
+
+/* dark vintage overlay for readability */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle, transparent 40%, rgba(0,0,0,0.55));
+  z-index:-1;
+  opacity:0;
+  transition:opacity 2s ease;
+}
+
+/* countdown */
+.count{
+  font-size:22vw;
+  font-weight:bold;
+  animation:pop 0.5s ease;
+}
+
+/* birthday text */
+.birthday{
+  opacity:0;
+  transform:scale(0.2);
+  transition:all 0.7s ease;
+  padding:20px;
+}
+
+.birthday.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+.birthday h1{
+  font-size:clamp(28px,5vw,60px);
+}
+
+.birthday h2{
+  font-size:clamp(20px,3vw,36px);
+  margin-top:10px;
+}
+
+/* confetti lights */
+.lights{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+}
+
+.lights span{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fff;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+
+@keyframes pop{
+  from{transform:scale(0.1); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+/* button */
+button{
+  margin-top:25px;
+  padding:10px 22px;
+  font-size:14px;
+  border:none;
+  border-radius:20px;
+  background:#e6c59d;
+  color:#3a2c1f;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 0.6s ease;
+  box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+
+button.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE IMPROVEMENTS */
+@media(max-width:600px){
+
+  .count{
+    font-size:40vw;
+  }
+
+  .birthday{
+    padding:10px 20px;
+  }
+
+  button{
+    padding:12px 24px;
+    font-size:16px;
+  }
+
+}
+/* Mobile */
+@media(max-width:600px){
+  .bg{
+    background-position:center 20%;
+  }
+}
+
+/* Tablet */
+@media(min-width:601px) and (max-width:899px){
+  .bg{
+    background-position:center 25%;
+  }
+}
+
+/* Laptop */
+@media(min-width:900px){
+  .bg{
+    background-position:center 32%;
+  }
+}
+
+/* Big screens */
+@media(min-width:1400px){
+  .bg{
+    background-position:center 35%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+<div class="overlay" id="overlay"></div>
+
+<div id="main">
+  <div class="count" id="count">3</div>
+
+  <div class="birthday" id="birthday">
+    <h1>Happy Birthday 🎉</h1>
+    <h2>Tomato Sauce</h2>
+    <button id="next">Appo ini poyalo 😉</button>
+  </div>
+</div>
+
+<div class="lights" id="lights"></div>
+
+<script>
+
+// create falling lights
+const lights = document.getElementById("lights");
+for(let i=0;i<40;i++){
+  const s=document.createElement("span");
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDelay=Math.random()*3+"s";
+  lights.appendChild(s);
+}
+
+// elements
+let num=3;
+const countEl=document.getElementById("count");
+const birthday=document.getElementById("birthday");
+const bg=document.getElementById("bg");
+const overlay=document.getElementById("overlay");
+const btn=document.getElementById("next");
+
+// countdown
+const timer=setInterval(()=>{
+  num--;
+  if(num>0){
+    countEl.textContent=num;
+    countEl.style.animation="none";
+    void countEl.offsetWidth;
+    countEl.style.animation="pop 0.5s ease";
+  }else{
+    clearInterval(timer);
+    countEl.style.display="none";
+
+    birthday.classList.add("show");
+    lights.style.opacity=1;
+    bg.style.opacity=1;
+    overlay.style.opacity=1;
+
+    setTimeout(()=>{
+      btn.classList.add("show");
+    },1000);
+  }
+},1000);
+
+// go to real home page
+btn.onclick=()=>{
+  window.location.href="home .html";
+};
+
+</script>
+
+</body>
+</html>

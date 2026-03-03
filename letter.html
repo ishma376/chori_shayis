@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letters Corner</title>
+
+<style>
+
+/* ===== STAR NIGHT BACKGROUND ===== */
+body{
+  margin:0;
+  font-family:Georgia, serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+  background:radial-gradient(circle at bottom,#001d3d,#000814 70%);
+}
+
+/* Stars */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size:50px 50px;
+  opacity:0.15;
+  animation:moveStars 60s linear infinite;
+}
+
+@keyframes moveStars{
+  from{transform:translateY(0);}
+  to{transform:translateY(-500px);}
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:#7ecbff;
+  font-size:20px;
+  animation:float 8s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh) scale(1.2); opacity:0;}
+}
+
+/* Question Box */
+.box{
+  position:relative;
+  width:90%;
+  max-width:500px;
+  background:rgba(255,255,255,0.08);
+  padding:40px;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+  text-align:center;
+  z-index:2;
+}
+
+h2{
+  margin-bottom:25px;
+  font-size:22px;
+}
+
+/* Options */
+.option{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#0a3d62;
+  color:white;
+  transition:0.3s;
+}
+
+.option:hover{
+  background:#1e6091;
+}
+
+.message{
+  margin-top:15px;
+  font-size:14px;
+  min-height:20px;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .box{
+    padding:25px;
+  }
+  h2{
+    font-size:18px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2 id="question">Loading...</h2>
+  <div id="options"></div>
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+
+const questions = [
+  {
+    q:"Which is my favourite starter?",
+    options:["Momos","Nuggets","Chicken Popcorn","French Fries"],
+    answer:"momos"
+  },
+  {
+    q:"Which is my favourite colour?",
+    options:["Black","Blue","Chanaka Pacha","Thatha Pacha"],
+    answer:"blue"
+  },
+  {
+    q:"Who will boil my blood most?",
+    options:["Shayis Puthiyath","Bharath Sudhakaran","Ishma Thanduparakkal","Ajinshan"],
+    answer:"shayis puthiyath"
+  },
+  {
+    q:"What is name of my red pillow?",
+    options:["Suttu","Kittu","Mittu","Chittu"],
+    answer:"mittu"
+  },
+  {
+    q:"What is most used word by me when I am with you?",
+    options:[
+      "Ink veshkneeey vayya theere🥹",
+      "Ink atg vangitheruo",
+      "I love you",
+      "Inne eppalm vave viliknee"
+    ],
+    answer:"ink veshkneeey vayya theere🥹"
+  }
+];
+
+let current = 0;
+
+function loadQuestion(){
+  document.getElementById("message").innerText="";
+  let q = questions[current];
+  document.getElementById("question").innerText = q.q;
+
+  let optionsHTML="";
+  q.options.forEach(option=>{
+    optionsHTML += `<button class="option" onclick="checkAnswer(\`${option}\`)">${option}</button>`;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function checkAnswer(selected){
+  let correct = questions[current].answer.toLowerCase().trim();
+  let user = selected.toLowerCase().trim();
+
+  if(user === correct){
+    document.getElementById("message").style.color="#90ee90";
+    document.getElementById("message").innerText="That's my boy Keep going 💋";
+
+    setTimeout(()=>{
+      current++;
+      if(current < questions.length){
+        loadQuestion();
+      }else{
+        window.location.href="letters.html";
+      }
+    },1000);
+
+  }else{
+    document.getElementById("message").style.color="#ff6b6b";
+    document.getElementById("message").innerText="Anne njn idtholam patti thendi chette kaidhe 😏";
+  }
+}
+
+loadQuestion();
+
+/* Floating Hearts */
+for(let i=0;i<20;i++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💙";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>

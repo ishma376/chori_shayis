@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OTP ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  color:#00ffcc;
+  font-family:monospace;
+}
+
+.box{
+  text-align:center;
+}
+
+input{
+  font-size:24px;
+  padding:10px;
+  text-align:center;
+  width:140px;
+  margin-top:20px;
+}
+.back-arrow{
+  position:fixed;
+  top:20px;
+  left:20px;
+  width:42px;
+  height:42px;
+  background:rgba(255,105,180,0.15);
+  border:1px solid rgba(255,105,180,0.6);
+  border-radius:50%;
+  color:#ff69b4;
+  font-size:22px;
+  text-align:center;
+  line-height:42px;
+  text-decoration:none;
+  z-index:9999;
+  backdrop-filter:blur(6px);
+  transition:0.3s ease;
+  box-shadow:0 0 15px rgba(255,105,180,0.4);
+}
+
+.back-arrow:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 25px rgba(255,105,180,0.8);
+  background:rgba(255,105,180,0.25);
+}
+
+</style>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // 🔑 Replace with your Public Key from EmailJS
+  emailjs.init("6lvZDjIR8ripq5XQl");
+</script>
+
+</head>
+<body>
+<a href="gift-phone.html" class="back-arrow">❮❤</a>
+
+<div class="box">
+  <h2>🔐 Enter 6-Digit OTP</h2>
+  <input id="otp" maxlength="6" placeholder="******">
+</div>
+
+<script>
+window.onload = function() {
+
+  // Get email from previous page
+  const userEmail = localStorage.getItem("userEmail");
+
+  // If email not found, redirect back
+  if(!userEmail){
+    alert("Email not found. Go back ❤️");
+    window.location.href = "index.html";
+    return;
+  }
+
+  // Generate 6-digit OTP
+  const generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+  localStorage.setItem("emailOTP", generatedOTP);
+
+  console.log("Sending OTP to:", userEmail);
+  console.log("Generated OTP:", generatedOTP);
+
+  // Send OTP via EmailJS
+  emailjs.send(
+    "service_xq9a3ln",    // Your Service ID
+    "template_pmp5n7f",   // Your Template ID
+    {
+      to_email: userEmail,
+      otp: generatedOTP
+    }
+  ).then((response) => {
+    console.log("OTP sent successfully ✅", response);
+  }).catch((err) => {
+    console.error("EmailJS failed ❌", err);
+    alert("Failed to send OTP ❌ Check console for details");
+  });
+
+  // OTP verification
+  const otpInput = document.getElementById("otp");
+  otpInput.addEventListener("keyup", function(){
+    if(this.value === localStorage.getItem("emailOTP")){
+      alert("OTP Verified! 🎉");
+      window.location.href = "video.html";
+    }
+  });
+
+};
+</script>
+
+</body>
+</html>
+
+
+

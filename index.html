@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Login</title>
+
+<style>
+
+/* ---- BACKGROUND ---- */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: "Georgia", serif;
+
+  background:url("photos/2.jpeg")
+             center center / cover no-repeat fixed;
+}
+
+/* ---- VINTAGE GRAIN EFFECT ---- */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity:0.18;
+  pointer-events:none;
+}
+
+/* ---- LOGIN CARD ---- */
+.card{
+  background:rgba(20,30,40,0.35); /* darker transparent layer */
+  padding:50px 40px;
+  border-radius:14px;
+  backdrop-filter:blur(2px);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 25px 50px rgba(0,0,0,0.35);
+  text-align:center;
+  width:90%;
+  max-width:340px;
+}
+
+/* ---- TITLE ---- */
+h1{
+  margin-top:0;
+  font-weight:normal;
+  letter-spacing:1px;
+}
+
+/* ---- INPUT ---- */
+input{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  border:none;
+  border-radius:8px;
+  background:rgba(255,255,255,0.9);
+  font-size:15px;
+  outline:none;
+}
+
+/* ---- BUTTON ---- */
+button{
+  margin-top:18px;
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:8px;
+  background:#f2d7b6;
+  font-family:Georgia,serif;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#e6c59d;
+}
+
+/* ---- ERROR TEXT ---- */
+#error{
+  margin-top:12px;
+  color:#ffd7d7;
+  font-size:14px;
+}
+
+/* ---- MOBILE ---- */
+@media(max-width:480px){
+  .card{
+    padding:40px 25px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1></h1>
+  <p></p>
+
+  <input type="password" id="pass" placeholder="Enter password">
+  <button onclick="check()">Thurakku Seeeese</button>
+
+  <div id="error"></div>
+</div>
+
+<script>
+function check(){
+  const password = "undamporimchayim";   // ← change this to your secret password
+  const input = document.getElementById("pass").value;
+
+  if(input === password){
+    window.location.href = "surprise.html"; // next page
+  } else {
+    document.getElementById("error").innerText = "Wrong password… try again ✧";
+  }
+}
+</script>
+
+</body>
+</html>
